@@ -19,6 +19,7 @@ htmlcov/
 .venv/
 venv/
 env/
+.env
 
 # DVC / MLflow
 .dvc/
