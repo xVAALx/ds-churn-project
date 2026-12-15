@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from typing import Literal
 import joblib
 import pandas as pd
+from fastapi.responses import RedirectResponse
 
 # import numpy as np
 from pathlib import Path
@@ -97,6 +98,11 @@ def preprocess_input(data: CustomerInput) -> pd.DataFrame:
         df = df[FEATURE_NAMES]
 
     return df
+
+
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
