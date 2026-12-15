@@ -11,7 +11,7 @@ from pathlib import Path
 
 app = FastAPI(title="Churn Prediction API")
 
-MODEL_DIR = Path(__file__).parent.parent / "models"
+MODEL_DIR = Path.cwd() / "models"
 MODEL_PATH = MODEL_DIR / "model.joblib"
 FEATURE_NAMES_PATH = MODEL_DIR / "feature_names.joblib"
 
