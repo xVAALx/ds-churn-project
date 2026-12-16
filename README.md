@@ -9,7 +9,7 @@
 
 ## Estructura
 
-ds-churn-project/
+ds-churn-project/  
 ├── data/ # Datos (gitignored)  
 ├── notebooks/ # Análisis exploratorio y experimentos  
 ├── src/ # Código de producción (pipelines, features, models)  
