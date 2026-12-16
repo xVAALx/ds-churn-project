@@ -1,4 +1,4 @@
-
+﻿
 # Telco Customer Churn - Data Science Portfolio Project
 
 **Objetivo:** Predecir cancelación de clientes (churn) para priorizar acciones de retención.
@@ -9,14 +9,14 @@
 
 ## Estructura
 
-ds-churn-project/
-├── data/ # Datos (gitignored)
-├── notebooks/ # Análisis exploratorio y experimentos
-├── src/ # Código de producción (pipelines, features, models)
-├── tests/ # Unit tests
-├── deployment/ # FastAPI + Streamlit + Docker
-├── .github/workflows/ # CI/CD
-└── dvc.yaml # Pipeline reproducible
+ds-churn-project/  
+├── data/ # Datos (gitignored)  
+├── notebooks/ # Análisis exploratorio y experimentos  
+├── src/ # Código de producción (pipelines, features, models)  
+├── tests/ # Unit tests  
+├── deployment/ # FastAPI + Streamlit + Docker  
+├── .github/workflows/ # CI/CD  
+└── dvc.yaml # Pipeline reproducible  
 
 
 ## Cómo correr
