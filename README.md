@@ -10,12 +10,12 @@
 ## Estructura
 
 ds-churn-project/
-├── data/ # Datos (gitignored)
-├── notebooks/ # Análisis exploratorio y experimentos
-├── src/ # Código de producción (pipelines, features, models)
-├── tests/ # Unit tests
-├── deployment/ # FastAPI + Streamlit + Docker
-├── .github/workflows/ # CI/CD
+├── data/ # Datos (gitignored)  
+├── notebooks/ # Análisis exploratorio y experimentos  
+├── src/ # Código de producción (pipelines, features, models)  
+├── tests/ # Unit tests  
+├── deployment/ # FastAPI + Streamlit + Docker  
+├── .github/workflows/ # CI/CD  
 └── dvc.yaml # Pipeline reproducible
 
 
