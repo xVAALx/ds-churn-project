@@ -1,51 +1,36 @@
 """API para servir el modelo de churn entrenado."""
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+import sys
+from pathlib import Path
 from typing import Literal
+
 import joblib
 import pandas as pd
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
+from pydantic import BaseModel, Field
 
-# import numpy as np
-from pathlib import Path
+# Soporta ejecución desde la raíz del repo (deployment/app.py) o dentro de Docker (/app/app.py)
+_HERE = Path(__file__).resolve()
+BASE_DIR = next(
+    (p for p in (_HERE.parent, _HERE.parents[1]) if (p / "src").exists()),
+    Path.cwd(),
+)
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from src.features.build_features import add_features  # noqa: E402
 
 app = FastAPI(title="Churn Prediction API")
 
-MODEL_DIR = Path.cwd() / "models"
+MODEL_DIR = BASE_DIR / "models"
 MODEL_PATH = MODEL_DIR / "model.joblib"
 FEATURE_NAMES_PATH = MODEL_DIR / "feature_names.joblib"
 
 MODEL = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
-FEATURE_NAMES = joblib.load(FEATURE_NAMES_PATH) if FEATURE_NAMES_PATH.exists() else None
-
-CAT_COLS = [
-    "gender",
-    "SeniorCitizen",
-    "Partner",
-    "Dependents",
-    "PhoneService",
-    "MultipleLines",
-    "InternetService",
-    "OnlineSecurity",
-    "OnlineBackup",
-    "DeviceProtection",
-    "TechSupport",
-    "StreamingTV",
-    "StreamingMovies",
-    "Contract",
-    "PaperlessBilling",
-    "PaymentMethod",
-]
-
-SERVICIOS = [
-    "OnlineSecurity",
-    "OnlineBackup",
-    "DeviceProtection",
-    "TechSupport",
-    "StreamingTV",
-    "StreamingMovies",
-]
+FEATURE_NAMES = (
+    joblib.load(FEATURE_NAMES_PATH) if FEATURE_NAMES_PATH.exists() else None
+)
 
 
 class CustomerInput(BaseModel):
@@ -76,28 +61,9 @@ class CustomerInput(BaseModel):
 
 
 def preprocess_input(data: CustomerInput) -> pd.DataFrame:
-    """Convierte el input JSON a DataFrame con las MISMAS features que el entrenamiento."""
+    """Convierte el input JSON a DataFrame con las features derivadas compartidas."""
     df = pd.DataFrame([data.model_dump()])
-
-    # Features derivadas (igual que en build_features.py)
-    for col in SERVICIOS:
-        df[col] = df[col].map(
-            {"Yes": 1, "No": 0, "No internet service": 0, "No phone service": 0}
-        )
-    df["num_servicios_adicionales"] = df[SERVICIOS].sum(axis=1)
-    df["charges_per_tenure"] = df["MonthlyCharges"] / (df["tenure"] + 1)
-
-    # One-hot encoding (igual que en build_features.py: drop_first=True)
-    df = pd.get_dummies(df, columns=CAT_COLS, drop_first=True)
-
-    # Alinear columnas EXACTAMENTE con las del entrenamiento
-    if FEATURE_NAMES is not None:
-        for col in FEATURE_NAMES:
-            if col not in df.columns:
-                df[col] = 0
-        df = df[FEATURE_NAMES]
-
-    return df
+    return add_features(df)
 
 
 @app.get("/", include_in_schema=False)
@@ -119,8 +85,6 @@ def health():
 def predict(customer: CustomerInput):
     if MODEL is None:
         raise HTTPException(status_code=503, detail="Modelo no cargado")
-    if FEATURE_NAMES is None:
-        raise HTTPException(status_code=503, detail="Feature names no cargados")
 
     X = preprocess_input(customer)
     prob = float(MODEL.predict_proba(X)[0, 1])

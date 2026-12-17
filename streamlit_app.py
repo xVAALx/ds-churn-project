@@ -1,13 +1,15 @@
-import streamlit as st
-import requests
+import os
 
-# URL de tu API en Render
-API_URL = "https://ds-churn-project.onrender.com/predict"
+import requests
+import streamlit as st
+
+# URL de la API (configurable por variable de entorno para pruebas locales)
+API_URL = os.getenv("API_URL", "https://ds-churn-project.onrender.com/predict")
 
 st.set_page_config(page_title="Churn Prediction", page_icon="🔮", layout="centered")
 
 st.title("🔮 Churn Prediction")
-st.caption("Modelo RandomForest · Telco Customer Churn · API en Render")
+st.caption("Pipeline scikit-learn · Telco Customer Churn · FastAPI en Render")
 
 with st.form("churn_form"):
     col1, col2 = st.columns(2)

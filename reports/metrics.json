@@ -1,0 +1,95 @@
+{
+  "selected_model": "logistic_regression",
+  "selection_metric": "roc_auc",
+  "cv_folds": 5,
+  "models": {
+    "logistic_regression": {
+      "cv_mean": 0.8503,
+      "cv_std": 0.0043,
+      "test": {
+        "roc_auc": 0.8379,
+        "pr_auc": 0.6564,
+        "f1": 0.6037,
+        "precision": 0.4932,
+        "recall": 0.7781,
+        "accuracy": 0.7285
+      }
+    },
+    "random_forest": {
+      "cv_mean": 0.8464,
+      "cv_std": 0.0049,
+      "test": {
+        "roc_auc": 0.8364,
+        "pr_auc": 0.6394,
+        "f1": 0.6226,
+        "precision": 0.5427,
+        "recall": 0.7299,
+        "accuracy": 0.7647
+      }
+    },
+    "hist_gradient_boosting": {
+      "cv_mean": 0.8427,
+      "cv_std": 0.0045,
+      "test": {
+        "roc_auc": 0.8313,
+        "pr_auc": 0.6404,
+        "f1": 0.6168,
+        "precision": 0.5087,
+        "recall": 0.7834,
+        "accuracy": 0.7413
+      }
+    }
+  },
+  "top_features": [
+    {
+      "feature": "tenure",
+      "importance_mean": 0.0928,
+      "importance_std": 0.0094
+    },
+    {
+      "feature": "Contract",
+      "importance_mean": 0.0516,
+      "importance_std": 0.0087
+    },
+    {
+      "feature": "InternetService",
+      "importance_mean": 0.0477,
+      "importance_std": 0.0036
+    },
+    {
+      "feature": "charges_per_tenure",
+      "importance_mean": 0.0283,
+      "importance_std": 0.0038
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance_mean": 0.0265,
+      "importance_std": 0.0021
+    },
+    {
+      "feature": "TotalCharges",
+      "importance_mean": 0.0147,
+      "importance_std": 0.0026
+    },
+    {
+      "feature": "PaperlessBilling",
+      "importance_mean": 0.0033,
+      "importance_std": 0.0006
+    },
+    {
+      "feature": "MultipleLines",
+      "importance_mean": 0.0033,
+      "importance_std": 0.0024
+    },
+    {
+      "feature": "StreamingTV",
+      "importance_mean": 0.0031,
+      "importance_std": 0.0014
+    },
+    {
+      "feature": "PaymentMethod",
+      "importance_mean": 0.0031,
+      "importance_std": 0.0008
+    }
+  ]
+}
