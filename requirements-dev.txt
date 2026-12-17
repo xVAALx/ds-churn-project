@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-api.txt
 
 pyarrow>=17.0.0
 pytest==8.2.2
