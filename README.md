@@ -2,6 +2,7 @@
 
 Proyecto end-to-end de Machine Learning para predecir la cancelación de clientes (*churn*) en telecomunicaciones, con pipeline reproducible en `scikit-learn`, API REST con **FastAPI** dockerizada en **Render**, interfaz interactiva en **Streamlit** y CI automatizado con **GitHub Actions**.
 
+* **Demo interactiva (Streamlit):** https://ds-churn-project-s52zw5yzewkfuffwmp2tpp.streamlit.app/
 * **API en producción (Swagger UI):** https://ds-churn-project.onrender.com/docs
 * **Dataset:** [IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (7,043 filas originales · 7,032 filas limpias · 21 columnas)
 
